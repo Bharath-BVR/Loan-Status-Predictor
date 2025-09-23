@@ -9,34 +9,48 @@
     body {
         background: #f0f4f8;
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
     }
     pre {
-        white-space: pre-wrap;  /* Preserve line breaks */
-        word-wrap: break-word;  /* Wrap long lines */
+        white-space: pre-wrap;  
+        word-wrap: break-word;  
         font-size: 16px;
         margin: 0;
     }
     .card-custom {
         border-radius: 12px;
         box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        text-align: center;
+        width: 100%;
+    }
+    .output-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
     }
     .form-control, .form-select {
-        background-color: #eaf4fc;   /* Light blue background */
+        background-color: #eaf4fc;  
         border: 1px solid #b6d4f0;
         transition: all 0.2s ease-in-out;
+        color: #111; /* Darker text inside input */
+        font-weight: 500;
     }
     .form-control:focus, .form-select:focus {
-        background-color: #fff;  /* White on focus */
-        border-color: #0d6efd;   /* Bootstrap blue */
+        background-color: #f9fafb;  
+        border-color: #0d6efd;  
         box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+        color: #111; /* Keep text dark on focus */
     }
     .form-label {
         font-weight: 600;
-        color: #333;
+        color: #111; /* Darker label text */
     }
     .form-section {
         padding: 15px;
-        background: #ffffff;
+        background: #fefefe; 
         border-radius: 12px;
         box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         margin-bottom: 15px;
@@ -44,13 +58,28 @@
     .input-group-text {
         background: #dbeafe;
         border: 1px solid #b6d4f0;
+        color: #111; /* Darker icon text */
+    }
+
+    /* Updated form container */
+    form {
+        background-color: #d6e6f3; 
+        border: 2px solid #0d6efd; 
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3); 
+        transition: all 0.3s ease;
+        color: #111; /* Default dark text for form */
+    }
+    form:hover {
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4); 
     }
 </style>
 </head>
 <body>
 <div class="container mt-4">
   <h1 class="mb-4 text-center">🏦 Loan Eligibility Predictor</h1>
-  <form method="POST" class="p-4 border rounded bg-white shadow-sm">
+  <form method="POST">
 
     <!-- Gender / Married / Dependents -->
     <div class="row form-section">
@@ -177,12 +206,14 @@
   </form>
 
   {% if full_result %}
-  <div class="card card-custom mt-4 
-              {% if color == 'success' %} bg-success text-white 
-              {% else %} bg-danger text-white {% endif %}">
-    <div class="card-body">
-      <pre>{{ full_result }}</pre>
-    </div>
+  <div class="output-wrapper">
+      <div class="card card-custom mt-4 
+                  {% if color == 'success' %} bg-success text-white 
+                  {% else %} bg-danger text-white {% endif %}">
+        <div class="card-body">
+          <pre>{{ full_result }}</pre>
+        </div>
+      </div>
   </div>
   {% endif %}
 </div>
